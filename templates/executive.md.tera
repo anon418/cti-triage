@@ -1,0 +1,19 @@
+# CTI Executive Brief
+> Generated: {{ generated_at }}
+
+## Analysis Summary
+- Collected IoCs: {{ stats.total_raw }}
+- Final Threats: {{ stats.final_count }}
+- Duplicates Removed: {{ stats.duplicates_removed }}
+- Noise Filtered: {{ stats.noise_filtered }}
+- Processing Time: {{ stats.processing_time_ms }}ms
+
+## Severity Distribution
+{% for sev in severity_distribution %}- **{{ sev.name }}**: {{ sev.count }}
+{% endfor %}
+
+## Top Threats
+{% for threat in top_threats %}### {{ loop.index }}. {{ threat.value }} ({{ threat.ioc_type }})
+- **Score**: {{ threat.score }} | **Severity**: {{ threat.severity }}
+{% if threat.mitre_ttps %}- **MITRE TTPs**: {{ threat.mitre_ttps }}{% endif %}
+{% endfor %}

@@ -1,0 +1,26 @@
+# CTI Analyst Report
+> Generated: {{ generated_at }}
+
+## Pipeline Statistics
+| Stage | Count |
+|-------|-------|
+| Raw Input | {{ stats.total_raw }} |
+| After Normalize | {{ stats.after_normalize }} |
+| Duplicates Removed | {{ stats.duplicates_removed }} |
+| Noise Filtered | {{ stats.noise_filtered }} |
+| Final Output | {{ stats.final_count }} |
+
+## Scored IoCs
+
+{% for ioc in scored %}### {{ loop.index }}. {{ ioc.value }} ({{ ioc.ioc_type }})
+- **Score**: {{ ioc.score | round(precision=1) }} | **Severity**: {{ ioc.severity }}
+- **Sources**: {{ ioc.source_count }} ({{ ioc.source_types }})
+{% if ioc.mitre_ttps %}- **MITRE TTPs**: {{ ioc.mitre_ttps }}{% endif %}
+{% if ioc.tags %}- **Tags**: {{ ioc.tags }}{% endif %}
+
+{% endfor %}
+
+{% if noise_count > 0 %}## Noise Summary ({{ noise_count }} filtered)
+{% for item in noise_sample %}- {{ item.value }} ({{ item.ioc_type }}): {{ item.reason }}
+{% endfor %}{% if noise_count > noise_sample_size %}... and {{ noise_count - noise_sample_size }} more{% endif %}
+{% endif %}

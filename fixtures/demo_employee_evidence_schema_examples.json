@@ -1,0 +1,64 @@
+{
+  "evidence": [
+    {
+      "evidence_type": "credential_leak",
+      "target_domain": "dbins.co.kr",
+      "affected_identity": "vpn-admin@dbins.co.kr",
+      "affected_asset": "https://vpn.dbins.co.kr/login",
+      "secret_type": "password",
+      "masked_secret": "Wi*********24!",
+      "source_category": "darkweb",
+      "source_name": "local_employee_credential_import",
+      "source_url": "https://evidence.local/dbins/cred-001",
+      "observed_at": "2026-04-16T09:00:00+00:00",
+      "confidence": 0.95,
+      "tags": ["employee_access", "vpn", "admin", "plaintext_password"]
+    },
+    {
+      "evidence_type": "session_cookie",
+      "target_domain": "dbins.co.kr",
+      "affected_identity": "analyst@dbins.co.kr",
+      "affected_asset": "https://sso.dbins.co.kr/auth/login",
+      "secret_type": "session",
+      "masked_secret": "se************id",
+      "source_category": "internal",
+      "source_name": "local_employee_session_import",
+      "observed_at": "2026-04-16T11:30:00+00:00",
+      "confidence": 0.9,
+      "tags": ["employee_access", "sso", "session"]
+    },
+    {
+      "evidence_type": "source_code_exposure",
+      "target_domain": "dbins.co.kr",
+      "affected_identity": "security@dbins.co.kr",
+      "affected_asset": "https://admin.dbins.co.kr/",
+      "secret_type": "api_key",
+      "masked_secret": "sk************42",
+      "source_category": "github",
+      "source_name": "local_employee_token_import",
+      "observed_at": "2026-04-15T13:00:00+00:00",
+      "confidence": 0.86,
+      "tags": ["employee_access", "admin", "api_key", "token"]
+    },
+    {
+      "evidence_type": "exposed_service",
+      "target_domain": "dbins.co.kr",
+      "affected_asset": "https://mail.dbins.co.kr/owa",
+      "source_category": "osint",
+      "source_name": "local_internal_url_observation",
+      "observed_at": "2026-04-16T12:00:00+00:00",
+      "confidence": 0.75,
+      "tags": ["mail", "owa", "employee_access"]
+    },
+    {
+      "evidence_type": "other",
+      "target_domain": "dbins.co.kr",
+      "affected_identity": "staff@dbins.co.kr",
+      "source_category": "manual",
+      "source_name": "local_identity_observation",
+      "observed_at": "2026-04-16T12:30:00+00:00",
+      "confidence": 0.6,
+      "tags": ["employee_access"]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "indicator": "185.220.101.34",
+    "type": "ip",
+    "source": "internal_siem",
+    "tags": ["c2", "apt"],
+    "confidence": 0.95
+  },
+  {
+    "indicator": "45.33.32.156",
+    "type": "ip",
+    "source": "otx",
+    "tags": ["malware"],
+    "confidence": 0.6
+  },
+  {
+    "indicator": "evil-c2.xyz",
+    "type": "domain",
+    "source": "misp",
+    "tags": ["c2", "ransomware"],
+    "confidence": 0.88
+  },
+  {
+    "indicator": "hxxps://malware-delivery.net/stage2.exe",
+    "type": "url",
+    "source": "internal_siem",
+    "tags": ["dropper", "apt"],
+    "confidence": 0.92
+  },
+  {
+    "indicator": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "type": "sha256",
+    "source": "internal_siem",
+    "tags": ["apt", "c2"],
+    "confidence": 0.99
+  }
+]

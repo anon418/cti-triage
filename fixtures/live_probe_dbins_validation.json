@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "value": "https://vpn.dbins.co.kr/login",
+      "type": "url",
+      "confidence": 0.96,
+      "tags": ["live_validated", "validated", "http_status_200", "login_keyword", "vpn"],
+      "scheme": "https",
+      "status_code": 200,
+      "title": "DBINS Secure VPN Login",
+      "redirect_target": null,
+      "login_keywords": ["vpn", "login"],
+      "validation_reason": "HTTPS 200; title 'DBINS Secure VPN Login'; keywords: vpn, login",
+      "probe_url": "https://vpn.dbins.co.kr/login"
+    },
+    {
+      "value": "https://mail.dbins.co.kr/owa",
+      "type": "url",
+      "confidence": 0.95,
+      "tags": ["live_validated", "validated", "http_status_302", "redirect_observed", "redirect_login", "owa", "mail"],
+      "scheme": "https",
+      "status_code": 302,
+      "title": null,
+      "redirect_target": "https://mail.dbins.co.kr/owa/auth/logon.aspx",
+      "login_keywords": ["owa", "auth", "login", "mail"],
+      "validation_reason": "HTTPS 302; redirect 'https://mail.dbins.co.kr/owa/auth/logon.aspx'; keywords: owa, auth, login, mail",
+      "probe_url": "https://mail.dbins.co.kr/owa"
+    },
+    {
+      "value": "admin.dbins.co.kr",
+      "type": "domain",
+      "confidence": 0.94,
+      "tags": ["live_validated", "validated", "http_status_401", "login_keyword", "admin"],
+      "scheme": "https",
+      "status_code": 401,
+      "title": "Admin Console",
+      "redirect_target": null,
+      "login_keywords": ["admin", "login"],
+      "validation_reason": "HTTPS 401; title 'Admin Console'; keywords: admin, login",
+      "probe_url": "https://admin.dbins.co.kr/"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "evidence": [
+    {
+      "evidence_type": "credential_leak",
+      "target_domain": "example.com",
+      "affected_identity": "admin@example.com",
+      "secret_type": "password",
+      "secret_value": "AdminPassword123!",
+      "source_category": "darkweb",
+      "source_name": "sample_darkweb_feed",
+      "source_url": "https://evidence.local/case/cred-001",
+      "observed_at": "2026-04-14T09:00:00+00:00",
+      "first_seen": "2026-04-12T00:00:00+00:00",
+      "last_seen": "2026-04-14T09:00:00+00:00",
+      "confidence": 0.9,
+      "tags": ["plaintext_password", "admin"]
+    },
+    {
+      "evidence_type": "telegram_post",
+      "target_domain": "example.com",
+      "title": "example.com internal dump.zip",
+      "description": "A leak channel post referenced an archive name containing the target domain.",
+      "source_category": "telegram",
+      "source_name": "sample_telegram_feed",
+      "source_url": "https://evidence.local/case/tg-001",
+      "observed_at": "2026-04-13T12:30:00+00:00",
+      "confidence": 0.7,
+      "tags": ["ransomware"]
+    },
+    {
+      "evidence_type": "phishing_domain",
+      "target_domain": "example.com",
+      "affected_asset": "examp1e-login.com",
+      "source_category": "osint",
+      "source_name": "sample_typosquat_feed",
+      "observed_at": "2026-04-10T04:00:00+00:00",
+      "confidence": 0.8,
+      "tags": ["typosquat", "phishing"]
+    },
+    {
+      "evidence_type": "source_code_exposure",
+      "target_domain": "example.com",
+      "affected_asset": "github.com/sample/example-api",
+      "secret_type": "api_key",
+      "masked_secret": "ex****************ey",
+      "source_category": "github",
+      "source_name": "sample_github_search",
+      "observed_at": "2026-04-11T08:00:00+00:00",
+      "confidence": 0.75,
+      "tags": ["public", "secret"]
+    },
+    {
+      "evidence_type": "exposed_service",
+      "target_domain": "example.com",
+      "affected_asset": "203.0.113.10:3389",
+      "description": "RDP-like service exposure observed by an external scan feed.",
+      "source_category": "shodan",
+      "source_name": "sample_infra_feed",
+      "observed_at": "2026-04-14T10:00:00+00:00",
+      "confidence": 0.85,
+      "tags": ["rdp", "external"]
+    }
+  ]
+}

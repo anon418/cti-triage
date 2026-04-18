@@ -1,0 +1,115 @@
+[general]
+default_format = "table"
+offline_mode = true
+
+[scoring]
+multi_source_weight = 10.0
+recency_days = 30
+recency_bonus = 15.0
+min_confidence = 0.3
+
+[scoring.severity_thresholds]
+critical = 80.0
+high = 60.0
+medium = 40.0
+
+[scoring.tag_weights]
+c2 = 20.0
+apt = 15.0
+ransomware = 18.0
+phishing = 12.0
+malware = 15.0
+dropper = 10.0
+
+[filter]
+max_age_days = 90
+
+[filter.allowlist]
+builtin = true
+entries = []
+
+[sources.reputation]
+internal_siem = 1.0
+misp = 0.7
+MISP = 0.7
+otx = 0.5
+OTX = 0.5
+sn0int = 0.6
+generic_csv = 0.4
+internal = 0.8
+public_feed = 0.3
+
+# Phase 2: 중복 제거 설정
+[dedup]
+strategy = "both"       # exact, fuzzy, both
+fuzzy_threshold = 0.85
+ip_subnet_mask = 24
+
+# Phase 2: SQLite 히스토리 저장
+[storage]
+enabled = false
+sqlite_path = "cti_history.db"
+retention_days = 365
+
+[server]
+mode = "local"
+host = "127.0.0.1"
+port = 8080
+cors_origins = ["http://127.0.0.1:8080", "http://localhost:8080"]
+
+[local_import]
+allowed_roots = ["."]
+max_files = 100
+max_file_size_mb = 50
+
+# Phase 2: 프로파일링
+[profile]
+enabled = false
+min_iocs_for_cluster = 3
+time_window_days = 30
+
+# Phase 2: 수요자별 출력
+[audience]
+default_audience = "analyst"
+executive_max_items = 10
+
+# Phase 3: LLM 연동
+[llm]
+enabled = false
+provider = "claude"           # claude, ollama
+model = "claude-sonnet-4-6"
+api_key_env = "ANTHROPIC_API_KEY"
+max_tokens = 2000
+batch_size = 50
+cache_ttl_hours = 24
+# api_base_url = "http://localhost:11434"   # Ollama 사용 시
+# custom_system_prompt = "You are a CTI analyst..."
+# custom_user_prompt_template = "Analyze {ioc_value} ({ioc_type}), score={score}"
+anonymize_before_send = true    # LLM 전송 전 민감정보 마스킹 (보안 권장)
+
+# Phase 4: 디렉토리 워치
+[api]
+enabled = false
+continue_on_error = true
+request_timeout_secs = 5.0
+
+[api.securitytrails]
+enabled = false
+api_key_env = "SECURITYTRAILS_API_KEY"
+timeout_secs = 5.0
+max_queries_per_domain = 1
+max_results = 10
+
+[api.github]
+enabled = false
+api_key_env = "GITHUB_TOKEN"
+timeout_secs = 5.0
+max_queries_per_domain = 8
+max_results = 5
+
+[watch]
+enabled = false
+watch_dir = "./feeds"
+poll_interval_secs = 30
+patterns = ["*.csv", "*.json", "*.txt"]
+auto_process = true

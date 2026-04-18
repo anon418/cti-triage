@@ -1,0 +1,65 @@
+{
+  "evidence": [
+    {
+      "evidence_type": "credential_leak",
+      "target_domain": "example.com",
+      "affected_identity": "vpn-admin@example.com",
+      "affected_asset": "https://vpn.example.com/login",
+      "secret_type": "password",
+      "secret_value": "Winter2026!",
+      "source_category": "darkweb",
+      "source_name": "demo_internal_credential_feed",
+      "source_url": "https://evidence.local/demo/cred-001",
+      "observed_at": "2026-04-16T09:00:00+00:00",
+      "confidence": 0.95,
+      "tags": ["plaintext_password", "admin", "vpn", "employee_access"]
+    },
+    {
+      "evidence_type": "session_cookie",
+      "target_domain": "example.com",
+      "affected_identity": "analyst@example.com",
+      "affected_asset": "https://sso.example.com/auth/login",
+      "secret_type": "session",
+      "masked_secret": "se****************id",
+      "source_category": "internal",
+      "source_name": "demo_session_capture",
+      "observed_at": "2026-04-16T11:30:00+00:00",
+      "confidence": 0.9,
+      "tags": ["sso", "session", "employee_access"]
+    },
+    {
+      "evidence_type": "exposed_service",
+      "target_domain": "example.com",
+      "affected_asset": "https://mail.example.com/owa",
+      "description": "External access to OWA endpoint is visible in the imported evidence set.",
+      "source_category": "osint",
+      "source_name": "demo_internal_surface_feed",
+      "observed_at": "2026-04-15T08:00:00+00:00",
+      "confidence": 0.88,
+      "tags": ["mail", "owa", "gateway", "employee_access"]
+    },
+    {
+      "evidence_type": "exposed_service",
+      "target_domain": "example.com",
+      "affected_asset": "https://vdi.example.com/",
+      "description": "VDI landing page exposed to the public internet.",
+      "source_category": "osint",
+      "source_name": "demo_internal_surface_feed",
+      "observed_at": "2026-04-15T09:00:00+00:00",
+      "confidence": 0.86,
+      "tags": ["vdi", "gateway", "employee_access"]
+    },
+    {
+      "evidence_type": "source_code_exposure",
+      "target_domain": "example.com",
+      "affected_asset": "github.com/demo/example-sso-config",
+      "secret_type": "api_key",
+      "masked_secret": "sk****************42",
+      "source_category": "github",
+      "source_name": "demo_internal_code_search",
+      "observed_at": "2026-04-14T13:00:00+00:00",
+      "confidence": 0.82,
+      "tags": ["api_key", "sso", "admin"]
+    }
+  ]
+}

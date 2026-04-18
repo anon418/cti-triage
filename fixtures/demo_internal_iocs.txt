@@ -1,0 +1,6 @@
+vpn.example.com
+sso.example.com
+https://mail.example.com/owa
+https://admin.example.com/
+https://gateway.example.com/login
+https://vdi.example.com/

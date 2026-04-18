@@ -1,0 +1,20 @@
+# Threat Hunting Report
+> Generated: {{ generated_at }} | Total: {{ stats.final_count }} | High+Critical: {{ high_count }}
+
+{% if hypotheses %}## Priority Hypotheses
+
+{% for h in hypotheses %}### H{{ loop.index }}: {{ h.category }} ({{ h.ttp_id }})
+- **IoCs**: {% for ioc in h.iocs %}`{{ ioc.value }}` (Score: {{ ioc.score }}){% if not loop.last %}, {% endif %}{% endfor %}
+- **Hypothesis**: {{ h.hypothesis }}
+- **Hunt Query**: {{ h.hunt_query }}
+- **Data Sources**: {{ h.data_sources }}
+
+{% endfor %}{% else %}> No High/Critical IoCs found.
+{% endif %}
+
+## IoC Quick Reference
+
+| Type | Value | Score | Severity | TTP |
+|------|-------|-------|----------|-----|
+{% for ioc in high_iocs %}| {{ ioc.ioc_type }} | `{{ ioc.value }}` | {{ ioc.score }} | {{ ioc.severity }} | {{ ioc.ttps }} |
+{% endfor %}

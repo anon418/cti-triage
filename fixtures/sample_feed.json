@@ -1,0 +1,8 @@
+[
+  {"value": "10.20.30.40", "type": "ip", "confidence": 82, "tags": ["botnet"], "source": "abuse_ch"},
+  {"value": "malware-domain.xyz", "type": "domain", "confidence": 91, "tags": ["c2", "phishing"], "source": "threatfox"},
+  {"value": "44d88612fea8a8f36de82e1278abb02f", "type": "md5", "confidence": 99, "tags": ["eicar"], "source": "virustotal"},
+  {"value": "http://bad-site.ru/dropper", "type": "url", "confidence": 88, "tags": ["dropper"], "source": "urlhaus"},
+  {"value": "CVE-2023-44487", "type": "cve", "confidence": 95, "tags": ["http2", "rapidreset"], "source": "nvd"},
+  {"value": "10.0.0.1", "type": "ip", "confidence": 30, "tags": ["internal"], "source": "scan"}
+]
